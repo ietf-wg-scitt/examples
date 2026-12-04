@@ -2,6 +2,15 @@
 
 This project contains a number of examples and test cases for the IETF SCITT WG specification.
 
+# Bounded completeness worked examples
+
+[Bounded completeness](use-cases/bounded-completeness/README.md) follows a
+receiver-selected checkpoint through a count-mismatch control, a self-consistent
+omission, and a full-population companion. The informative note adapts AAC
+checks for Section 7 of `draft-mih-scitt-common-layer-00` and states what a later
+verification method would need to establish completeness of a committed
+population.
+
 # cose-hash-envelope-0
 
 This is a Signed Statement using [COSE Hash Envelope](https://datatracker.ietf.org/doc/draft-ietf-cose-hash-envelope/), produced by a Microsoft issuer, and made transparent in test DataTrails and Microsoft ledgers.
