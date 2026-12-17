@@ -1,0 +1,6 @@
+b33f38802db11c2db12aaf4cd8ee6c87562c83938a8387a19d899961663d5776  v1/valid-tree4-index0/expected.json
+0a798ff1c89cb396f2ec7de01b6968adf1d506063a382c7d76837f0d2ffec1bb  v1/fail-tampered-path/expected.json
+598bf12ce7b98304235ea072a2c47239fb7b34e54bd2d6251190a2f91d64cf27  v1/fail-wrong-tree-size/expected.json
+e8eaf50c6a5b8e2c6a1e5d658d42b56d0483df101570f954329f070801a9cb94  v1/valid-tree8-index2/expected.json
+62494e69c03c445edcfb30f9c87685f9d4ed571e8a7b4f7dc22ccbc46076117e  v1/fail-wrong-leaf-index/expected.json
+30d59efee55dae0390d02e512be17d78160bc4131f3e5acbb519d5fafe5c30b1  manifest.json
