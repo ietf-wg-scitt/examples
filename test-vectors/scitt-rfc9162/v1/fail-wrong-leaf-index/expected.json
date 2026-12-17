@@ -6,7 +6,7 @@
     "f26f05bccd7f335b06b36cdbc3f275fbfa91c14af53d926f56bb28fdfd4627fc"
   ],
   "leaf_entry": {
-    "definition": "SHA-256 of the leaf input bytes, hex-encoded",
+    "definition": "SHA-256(0x00 || leaf input bytes), hex-encoded",
     "digest_hex": "5f7f518a517a5ccc1d5f757df62b61eb2ab9b3567b1182bdabd5f4003f4080b8",
     "leaf_input_ascii": "scitt-rfc9162 test vectors v1 :: fail-wrong-leaf-index :: leaf 2",
     "leaf_input_hex": "73636974742d72666339313632207465737420766563746f7273207631203a3a206661696c2d77726f6e672d6c6561662d696e646578203a3a206c6561662032"

@@ -33,7 +33,7 @@ without any code from this project:
 | Field | Meaning |
 |---|---|
 | `leaf_entry.leaf_input_hex` | the exact leaf input bytes, hex |
-| `leaf_entry.digest_hex` | `SHA-256(leaf_input)` — check this first |
+| `leaf_entry.digest_hex` | `SHA-256(0x00 || leaf_input)` — check this first |
 | `leaf_index`, `tree_size` | position and size as a verifier would receive them |
 | `inclusion_path` | sibling digests, hex, in RFC 9162 order |
 | `root_true` | the root of the honest tree |
@@ -48,19 +48,21 @@ by hand.
 ## One-command verify
 
 ```bash
-cd docs/upstream-package/scitt-rfc9162
+cd test-vectors/scitt-rfc9162
 sha256sum -c SHA256SUMS                              # 6/6 OK (`shasum -a 256 -c` on macOS)
-python tools/build_scitt_vector_package.py --check   # from the repo root
 ```
 
-The second command recomputes every vector from its declared inputs and
-compares against the recorded values; it exits 1 on any disagreement.
+Note on fail-wrong-tree-size: folding a complete path with a wrong
+tree_size does not by itself reject; the size must be checked against
+the signed tree head or checkpoint. That vector instead truncates the
+path, so verification rejects structurally (RFC 9162 Section 2.1.3.2,
+sn != 0) before any root comparison.
 
 ## Tree construction (write it down, don't import it)
 
 ```
-leaf[i]  = SHA-256(leaf_input_i)
-node     = SHA-256(left || right)
+leaf[i]  = SHA-256(0x00 || leaf_input_i)
+node     = SHA-256(0x01 || left || right)
 split    = largest power of two below the subtree size   (RFC 9162)
 leaf_input_i = "scitt-rfc9162 test vectors v1 :: <vector-id> :: leaf <i>"
 ```

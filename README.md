@@ -76,7 +76,7 @@ test-vectors/scitt-rfc9162/v1/<vector-id>/expected.json
 ```
 
 Verification needs no code from the contributing project: for each vector,
-`SHA-256(leaf_input)` must equal `digest_hex`; folding `inclusion_path` over
+`SHA-256(0x00 || leaf_input)` must equal `digest_hex`; folding `inclusion_path` over
 `leaf_index` with `tree_size` per RFC 9162 must equal `root_true` for the `VALID`
 vectors, and must differ for the three `fail-*` vectors. A verifier that
 *accepts* any `fail-*` vector is a finding about one of us — please open an issue
