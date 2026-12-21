@@ -1,0 +1,6 @@
+example.test/log
+8
+cVrvYZ1udZ/nUpfyUKb7q8gDbca52t0aHJjo7UGHvXg=
+
+— example.test/log Eb7klNs6ozXK4ntWPGQGZPoYcpcS2KgTF5GTobByc4rgUeFJPyANd0FzS+wp9qhSCgTjEssA5PQg99nKEcnfZWgcbQc=
+— witness.example E29s5AAAAAAAAAg0MWh/Jw9dBnl1lzCqHdvoCiJfg05eF6RPy1hX6a1MraOldEFjPYYkcpeCNbUvdfItcQW3JOCk/k6SGBbbwemuDg==
