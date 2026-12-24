@@ -53,3 +53,22 @@ Verify (all commands from the repo root):
 pip install "scitt-cose>=0.1.0"
 python -m scitt_cose.vectors test-vectors/scitt-cose
 ```
+
+# point-in-time test vectors (v1)
+
+Five cases for the design team on point-in-time verification (#9). Each asks what can be established about one log entry at a time T from signed checkpoints, witness cosignatures and RFC 9162 inclusion and consistency proofs. The expected results record the evidence facts, the bounds with their basis, the answer under point 3 of the summary in #9, the log view under our reading of point 5, and the answer under the earlier "first checkpoint at or after T" rule.
+
+```
+test-vectors/point-in-time/README.md       the log, the cases and the field reference
+test-vectors/point-in-time/manifest.json   index with the expected answers inline
+test-vectors/point-in-time/SHA256SUMS      digest of every vector file and both scripts
+test-vectors/point-in-time/v1/<id>/...     signed notes, vkeys, evidence.json, expected.json
+```
+
+Verify from the repo root.
+
+```
+( cd test-vectors/point-in-time && shasum -a 256 -c SHA256SUMS )
+pip install "proofbundle==7.0.0"
+python3 test-vectors/point-in-time/check.py test-vectors/point-in-time
+```

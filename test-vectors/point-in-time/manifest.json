@@ -1,0 +1,152 @@
+{
+  "version": "v1",
+  "stability": "append-only",
+  "generator": "generate.py with proofbundle 7.0.0 from PyPI; deterministic, see README.md",
+  "log": {
+    "origin": "example.test/log",
+    "entries": 8,
+    "entry_data": "ASCII entry-<i>, leaf hash per RFC 9162",
+    "witness": "witness.example",
+    "checkpoints": [
+      {
+        "tree_size": 3,
+        "witness_time": 450
+      },
+      {
+        "tree_size": 5,
+        "witness_time": 1000
+      },
+      {
+        "tree_size": 8,
+        "witness_time": 2000
+      }
+    ],
+    "rewritten_view": {
+      "entry_index": 3,
+      "entry_data": "ASCII entry-3-rewritten",
+      "witness_time": 2100
+    }
+  },
+  "vectors": [
+    {
+      "id": "entry3-T900",
+      "dir": "v1/entry3-T900",
+      "description": "Entry 3 at T = 900. The first witnessed checkpoint that includes it is the size 5 checkpoint at 1000, after T.",
+      "query": {
+        "entry_index": 3,
+        "T": 900,
+        "tolerance": 0
+      },
+      "expected": {
+        "not_after": {
+          "time": 1000,
+          "checkpoint": "checkpoint-5.txt",
+          "basis": "witness cosignature"
+        },
+        "not_before": {
+          "time": 400,
+          "basis": "service claim"
+        },
+        "held_at_T": false,
+        "view_consistent": true,
+        "at_or_after_T_answer": "unchanged since pinned"
+      }
+    },
+    {
+      "id": "entry3-T1500",
+      "dir": "v1/entry3-T1500",
+      "description": "Entry 3 at T = 1500. The size 5 checkpoint at 1000 includes it and lies before T.",
+      "query": {
+        "entry_index": 3,
+        "T": 1500,
+        "tolerance": 0
+      },
+      "expected": {
+        "not_after": {
+          "time": 1000,
+          "checkpoint": "checkpoint-5.txt",
+          "basis": "witness cosignature"
+        },
+        "not_before": {
+          "time": 400,
+          "basis": "service claim"
+        },
+        "held_at_T": true,
+        "view_consistent": true,
+        "at_or_after_T_answer": "unchanged since pinned"
+      }
+    },
+    {
+      "id": "entry3-T2500",
+      "dir": "v1/entry3-T2500",
+      "description": "Entry 3 at T = 2500. Checkpoints at 1000 and 2000 include it; there is no witnessed checkpoint at or after T.",
+      "query": {
+        "entry_index": 3,
+        "T": 2500,
+        "tolerance": 0
+      },
+      "expected": {
+        "not_after": {
+          "time": 1000,
+          "checkpoint": "checkpoint-5.txt",
+          "basis": "witness cosignature"
+        },
+        "not_before": {
+          "time": 400,
+          "basis": "service claim"
+        },
+        "held_at_T": true,
+        "view_consistent": true,
+        "at_or_after_T_answer": "registered, not yet pinned"
+      }
+    },
+    {
+      "id": "rewritten-entry3-T900",
+      "dir": "v1/rewritten-entry3-T900",
+      "description": "Entry 3 at T = 900 after the log rewrote entry 3 and signed a new size 8 checkpoint at 2100.",
+      "query": {
+        "entry_index": 3,
+        "T": 900,
+        "tolerance": 0
+      },
+      "expected": {
+        "not_after": {
+          "time": 1000,
+          "checkpoint": "checkpoint-5.txt",
+          "basis": "witness cosignature"
+        },
+        "not_before": {
+          "time": 400,
+          "basis": "service claim"
+        },
+        "held_at_T": false,
+        "view_consistent": false,
+        "at_or_after_T_answer": "changed"
+      }
+    },
+    {
+      "id": "rewritten-entry1-T400",
+      "dir": "v1/rewritten-entry1-T400",
+      "description": "Entry 1 at T = 400 in the rewritten view. Only the size 3 checkpoint at 450 still verifies for it.",
+      "query": {
+        "entry_index": 1,
+        "T": 400,
+        "tolerance": 0
+      },
+      "expected": {
+        "not_after": {
+          "time": 450,
+          "checkpoint": "checkpoint-3.txt",
+          "basis": "witness cosignature"
+        },
+        "not_before": {
+          "time": 200,
+          "basis": "service claim"
+        },
+        "held_at_T": false,
+        "view_consistent": false,
+        "at_or_after_T_answer": "unchanged since pinned"
+      }
+    }
+  ]
+}

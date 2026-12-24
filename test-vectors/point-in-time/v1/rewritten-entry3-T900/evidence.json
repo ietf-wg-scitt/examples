@@ -1,0 +1,34 @@
+{
+  "entry_index": 3,
+  "entry_hex": "656e7472792d33",
+  "T": 900,
+  "tolerance": 0,
+  "service_registration_time": 400,
+  "inclusion_proofs": {
+    "5": [
+      "049d7dcdb56bcfebd313304c9839f196a3d4b6ef3bdc0b08298f93ac8191f0a8",
+      "2f27a5082c1d42afa488ac350a9fc4390c084f54f71ecdff859e98db8429b479",
+      "194bb5a2d5bd10e5d1aa6fd5d42980b356caf1da623cd9987c4bfa2f81771ed7"
+    ],
+    "8": [
+      "049d7dcdb56bcfebd313304c9839f196a3d4b6ef3bdc0b08298f93ac8191f0a8",
+      "2f27a5082c1d42afa488ac350a9fc4390c084f54f71ecdff859e98db8429b479",
+      "5b6680e3035dba9b8a221ee819e805e1c17b333cd66664e76402ea43d7b64a83"
+    ]
+  },
+  "consistency_proofs": {
+    "3": [
+      "049d7dcdb56bcfebd313304c9839f196a3d4b6ef3bdc0b08298f93ac8191f0a8",
+      "6fe3c7ebe46b5d0a59627d0661df6b5a34b4bd32f7f1cd1838f517caca14cedc",
+      "2f27a5082c1d42afa488ac350a9fc4390c084f54f71ecdff859e98db8429b479",
+      "5b6680e3035dba9b8a221ee819e805e1c17b333cd66664e76402ea43d7b64a83"
+    ],
+    "5": [
+      "194bb5a2d5bd10e5d1aa6fd5d42980b356caf1da623cd9987c4bfa2f81771ed7",
+      "514158527515064c7bbd35b44c9f11addcfc38b439554fc9bb0d8b7c661c3e8f",
+      "d448059354605305bf936aa6a0e4c709321c960e2ba6c921b98b9a165319cbe2",
+      "15dca18094741898f8786eafd3ec498b2f0830e387a8938ee5cd28c1cf33fd54"
+    ],
+    "8": []
+  }
+}
