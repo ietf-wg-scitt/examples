@@ -75,3 +75,9 @@ python3 test-vectors/point-in-time/check.py test-vectors/point-in-time
 ## Keys
 
 Both keys are TEST-ONLY. Each private key is the Ed25519 seed `SHA-256(label)` with the label in `generate.py`, published so that anyone can rebuild the vectors. Never use them elsewhere.
+
+### Trust assumptions in v1
+
+The checker accepts the supplied test keys for the log and the witness throughout each case. It checks both signatures and the inclusion proof before using a checkpoint. The witness timestamp supplies the upper bound under the clock assumption in these examples. The cases model neither key rotation nor validity periods.
+
+In `entry3-T1500`, the earliest qualifying observation supplied is the checkpoint of size 5 at 1000. With zero tolerance it establishes presence by 1500 under those assumptions. An auditor who requires independent evidence that the log key was authorised for that checkpoint would need an additional input. An auditor who explicitly trusts this witness to authenticate checkpoints for this origin and accepts its clock may instead report presence by 1000 on that stated basis. The Ed25519 cosignature does not identify which log key the witness checked.
