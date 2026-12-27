@@ -1,0 +1,22 @@
+{
+  "set": "point-in-time-rfc3161",
+  "version": 1,
+  "vectors": [
+    {
+      "id": "accuracy-absent-T120030",
+      "held_at_T": false
+    },
+    {
+      "id": "accuracy-absent-T120100",
+      "held_at_T": true
+    },
+    {
+      "id": "accuracy-fraction-T000000.5",
+      "held_at_T": false
+    },
+    {
+      "id": "accuracy-fraction-T000001.005006",
+      "held_at_T": true
+    }
+  ]
+}
