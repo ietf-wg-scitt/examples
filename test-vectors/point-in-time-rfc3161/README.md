@@ -5,18 +5,18 @@ Two synthetic time-stamp tokens over the same entry, each asked at two times T (
 
 A not-after bound is `genTime` plus the tolerance. The tolerance is the token's `accuracy` ([RFC 3161, Section 2.4.2](https://www.rfc-editor.org/rfc/rfc3161#section-2.4.2)). When the token has no `accuracy`, the same section says that it "may be available through other means, e.g., the TSAPolicyId"; without such a source the verifier has to bring its own.
 
-| id | genTime | accuracy | T | not after | held at T | a reader that gets it wrong |
+| id | genTime | accuracy | T | not after | existed by T | a reader that gets it wrong |
 |---|---|---|---|---|---|---|
 | `accuracy-absent-T120030` | 12:00:00 | absent | 12:00:30 | 12:01:00 | false | reads the absent field as zero: true |
 | `accuracy-absent-T120100` | 12:00:00 | absent | 12:01:00 | 12:01:00 | true | |
 | `accuracy-fraction-T000000.5` | 23:59:59.999997 | 1 s, 5 ms, 9 µs | 00:00:00.5 | 00:00:01.005006 | false | drops the fraction of `genTime`: true |
 | `accuracy-fraction-T000001.005006` | 23:59:59.999997 | 1 s, 5 ms, 9 µs | 00:00:01.005006 | 00:00:01.005006 | true | |
 
-Times are UTC on 26 December 2026, except the second `genTime`, on 25 December. `false` means that the evidence does not establish that the entry existed at T; it does not mean that it did not.
+Times are UTC on 26 December 2026, except the second `genTime`, on 25 December. `false` means that the evidence does not establish that the entry existed by T; it does not mean that it did not.
 
 - The 60 seconds of the first two cases are the convention of these vectors, given in `evidence.json` as `verifier_tolerance_s`. RFC 3161 sets no default for an absent `accuracy` (only its missing parts are zero).
 - The bound is inclusive: at T equal to the latest time the answer is true.
-- The token stamps the bytes of the entry. How an entry, a checkpoint or a receipt is bound to a token is outside this set.
+- The token stamps the bytes of the entry, so the answer is `existed_by_T`: those bytes existed by T. Whether a log held the entry by T is another question (`held_at_T` in #10): it takes a signed checkpoint with its own not-after bound and an inclusion proof, which this set does not have.
 
 ## Files
 

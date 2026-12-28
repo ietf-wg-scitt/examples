@@ -104,7 +104,7 @@ def main(out):
             "accuracy_us": stated // dt.timedelta(microseconds=1) if accuracy else None,
             "not_after": {"time": utc(latest), "basis": "genTime + accuracy stated in the token" if accuracy
                           else "genTime + tolerance of the verifier's convention"},
-            "held_at_T": latest <= t,
+            "existed_by_T": latest <= t,
         }
         evidence = {"entry": ENTRY.decode(), "T": at, "verifier_tolerance_s": tolerance}
         d = os.path.join(out, "v1", name)
@@ -113,7 +113,7 @@ def main(out):
                            ("evidence.json", evidence), ("expected.json", expected)):
             with open(os.path.join(d, file), "wb") as f:
                 f.write(data if isinstance(data, bytes) else (json.dumps(data, indent=2) + "\n").encode())
-        index.append({"id": name, "held_at_T": expected["held_at_T"]})
+        index.append({"id": name, "existed_by_T": expected["existed_by_T"]})
     with open(os.path.join(out, "manifest.json"), "wb") as f:
         f.write((json.dumps({"set": "point-in-time-rfc3161", "version": 1, "vectors": index}, indent=2) + "\n").encode())
 

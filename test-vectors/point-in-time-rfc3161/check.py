@@ -50,7 +50,7 @@ def check(d):
         "accuracy_us": accuracy,
         "not_after": {"time": utc(latest), "basis": "genTime + accuracy stated in the token" if accuracy is not None
                       else "genTime + tolerance of the verifier's convention"},
-        "held_at_T": verified and latest <= at,
+        "existed_by_T": verified and latest <= at,
     }
     expected.pop("description")
     return found == expected, found
@@ -58,14 +58,14 @@ def check(d):
 
 def main(root):
     with open(os.path.join(root, "manifest.json"), encoding="utf-8") as f:
-        answers = {v["id"]: v["held_at_T"] for v in json.load(f)["vectors"]}
+        answers = {v["id"]: v["existed_by_T"] for v in json.load(f)["vectors"]}
     names = list(answers)
     if sorted(names) != sorted(os.listdir(os.path.join(root, "v1"))):
         sys.exit("manifest.json and v1/ name different vectors")
     bad = 0
     for name in names:
         ok, found = check(os.path.join(root, "v1", name))
-        ok = ok and answers[name] is found["held_at_T"]   # the answer in manifest.json is the recomputed one too
+        ok = ok and answers[name] is found["existed_by_T"]   # the answer in manifest.json is the recomputed one too
         bad += not ok
         print("agree   " if ok else "DIFFERS ", name, "" if ok else json.dumps(found))
     print(f"{len(names) - bad} of {len(names)} vectors agree")
