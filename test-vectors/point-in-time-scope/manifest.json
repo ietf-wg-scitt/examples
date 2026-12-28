@@ -1,0 +1,44 @@
+{
+  "set": "point-in-time-scope",
+  "version": "v1",
+  "stability": "append-only",
+  "generator": "generate.py with proofbundle 7.0.1; deterministic, see README.md",
+  "vectors": [
+    {
+      "id": "absent-gap-open",
+      "dir": "v1/absent-gap-open",
+      "description": "All five leaves of the tree of size 5 are at hand and the entry is not among them. Nothing covers the time from there to T.",
+      "expected": {
+        "held_at_T": false,
+        "not_held_at_T": false
+      }
+    },
+    {
+      "id": "absent-gap-closed",
+      "dir": "v1/absent-gap-closed",
+      "description": "If the signature at index 5 was unknown before its scheduled time after T, this log had at most five leaves at T.",
+      "expected": {
+        "held_at_T": false,
+        "not_held_at_T": true
+      }
+    },
+    {
+      "id": "token-over-entry",
+      "dir": "v1/token-over-entry",
+      "description": "The token stamps the bytes of the entry. They existed before T; the earliest time supplied for the entry in the log is the cosignature on size 8, after T.",
+      "expected": {
+        "held_at_T": false,
+        "not_held_at_T": false
+      }
+    },
+    {
+      "id": "token-over-checkpoint",
+      "dir": "v1/token-over-checkpoint",
+      "description": "The same time, stamped over the checkpoint of size 5, which includes the entry.",
+      "expected": {
+        "held_at_T": true,
+        "not_held_at_T": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "description": "If the signature at index 5 was unknown before its scheduled time after T, this log had at most five leaves at T.",
+  "checkpoints": [
+    {
+      "file": "checkpoint-5.txt",
+      "tree_size": 5,
+      "log_signature_valid": true,
+      "witness_time": 1797811000,
+      "inclusion_verified": false
+    },
+    {
+      "file": "checkpoint-8.txt",
+      "tree_size": 8,
+      "log_signature_valid": true,
+      "witness_time": 1797811500,
+      "inclusion_verified": false
+    }
+  ],
+  "consistent_5_to_8": true,
+  "entry_bytes_not_after": null,
+  "not_after": null,
+  "tree_of_size_5": {
+    "all_leaves_at_hand": true,
+    "entry_among_them": false
+  },
+  "no_leaf_from_index_5_before": {
+    "time": 1797811200,
+    "basis": "beacon round inside leaf 5"
+  },
+  "held_at_T": false,
+  "not_held_at_T": true
+}

@@ -1,0 +1,30 @@
+{
+  "description": "The same time, stamped over the checkpoint of size 5, which includes the entry.",
+  "checkpoints": [
+    {
+      "file": "checkpoint-5.txt",
+      "tree_size": 5,
+      "log_signature_valid": true,
+      "witness_time": null,
+      "inclusion_verified": true
+    },
+    {
+      "file": "checkpoint-8.txt",
+      "tree_size": 8,
+      "log_signature_valid": true,
+      "witness_time": 1797811500,
+      "inclusion_verified": true
+    }
+  ],
+  "consistent_5_to_8": true,
+  "entry_bytes_not_after": null,
+  "not_after": {
+    "time": 1797811001,
+    "checkpoint": "checkpoint-5.txt",
+    "basis": "token over the checkpoint"
+  },
+  "tree_of_size_5": null,
+  "no_leaf_from_index_5_before": null,
+  "held_at_T": true,
+  "not_held_at_T": false
+}
