@@ -1,0 +1,11 @@
+{
+  "description": "The latest time is 00:00:01.005006Z. A reader that drops the fraction of genTime has 00:00:00.005009Z and answers true.",
+  "token_verified": true,
+  "gen_time": "2026-12-25T23:59:59.999997Z",
+  "accuracy_us": 1005009,
+  "not_after": {
+    "time": "2026-12-26T00:00:01.005006Z",
+    "basis": "genTime + accuracy stated in the token"
+  },
+  "existed_by_T": false
+}

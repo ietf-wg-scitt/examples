@@ -1,0 +1,11 @@
+{
+  "description": "The token has no accuracy: the tolerance is the verifier's, 60 s. An absent field read as zero answers true.",
+  "token_verified": true,
+  "gen_time": "2026-12-26T12:00:00.000000Z",
+  "accuracy_us": null,
+  "not_after": {
+    "time": "2026-12-26T12:01:00.000000Z",
+    "basis": "genTime + tolerance of the verifier's convention"
+  },
+  "existed_by_T": false
+}

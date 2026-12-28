@@ -1,0 +1,11 @@
+{
+  "description": "The same token, at the latest time itself.",
+  "token_verified": true,
+  "gen_time": "2026-12-25T23:59:59.999997Z",
+  "accuracy_us": 1005009,
+  "not_after": {
+    "time": "2026-12-26T00:00:01.005006Z",
+    "basis": "genTime + accuracy stated in the token"
+  },
+  "existed_by_T": true
+}
