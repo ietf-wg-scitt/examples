@@ -1,0 +1,51 @@
+{
+  "description": "Entry 1 at T = 400 in the rewritten view. Only the size 3 checkpoint at 450 still verifies for it.",
+  "checkpoints": [
+    {
+      "file": "checkpoint-3.txt",
+      "tree_size": 3,
+      "witness_time": 450,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": true,
+      "consistent_with_current": true
+    },
+    {
+      "file": "checkpoint-5.txt",
+      "tree_size": 5,
+      "witness_time": 1000,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": false,
+      "consistent_with_current": false
+    },
+    {
+      "file": "checkpoint-8.txt",
+      "tree_size": 8,
+      "witness_time": 2000,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": false,
+      "consistent_with_current": false
+    }
+  ],
+  "current": {
+    "file": "current.txt",
+    "tree_size": 8,
+    "witness_time": 2100,
+    "log_signature_valid": true,
+    "cosignature_valid": true
+  },
+  "not_after": {
+    "time": 450,
+    "checkpoint": "checkpoint-3.txt",
+    "basis": "witness cosignature"
+  },
+  "not_before": {
+    "time": 200,
+    "basis": "service claim"
+  },
+  "held_at_T": false,
+  "view_consistent": false,
+  "at_or_after_T_answer": "unchanged since pinned"
+}

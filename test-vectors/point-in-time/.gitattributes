@@ -1,0 +1,3 @@
+# The vector bytes are pinned by SHA256SUMS and must never be EOL-normalized,
+# so every file here is checked out exactly as committed.
+* -text

@@ -1,0 +1,14 @@
+{
+  "question": "was the entry in the log at T?",
+  "entry_index": null,
+  "entry_hex": "656e7472792d78",
+  "T": 1797811140,
+  "tolerance": 0,
+  "leaves_hex": [
+    "656e7472792d30",
+    "656e7472792d31",
+    "656e7472792d32",
+    "656e7472792d33",
+    "656e7472792d34"
+  ]
+}

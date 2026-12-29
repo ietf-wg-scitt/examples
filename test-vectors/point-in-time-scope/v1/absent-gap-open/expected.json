@@ -1,0 +1,22 @@
+{
+  "description": "All five leaves of the tree of size 5 are at hand and the entry is not among them. Nothing covers the time from there to T.",
+  "checkpoints": [
+    {
+      "file": "checkpoint-5.txt",
+      "tree_size": 5,
+      "log_signature_valid": true,
+      "witness_time": 1797811000,
+      "inclusion_verified": false
+    }
+  ],
+  "consistent_5_to_8": null,
+  "entry_bytes_not_after": null,
+  "not_after": null,
+  "tree_of_size_5": {
+    "all_leaves_at_hand": true,
+    "entry_among_them": false
+  },
+  "no_leaf_from_index_5_before": null,
+  "held_at_T": false,
+  "not_held_at_T": false
+}

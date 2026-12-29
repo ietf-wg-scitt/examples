@@ -1,0 +1,51 @@
+{
+  "description": "Entry 3 at T = 1500. The size 5 checkpoint at 1000 includes it and lies before T.",
+  "checkpoints": [
+    {
+      "file": "checkpoint-3.txt",
+      "tree_size": 3,
+      "witness_time": 450,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": false,
+      "consistent_with_current": true
+    },
+    {
+      "file": "checkpoint-5.txt",
+      "tree_size": 5,
+      "witness_time": 1000,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": true,
+      "consistent_with_current": true
+    },
+    {
+      "file": "checkpoint-8.txt",
+      "tree_size": 8,
+      "witness_time": 2000,
+      "log_signature_valid": true,
+      "cosignature_valid": true,
+      "inclusion_verified": true,
+      "consistent_with_current": true
+    }
+  ],
+  "current": {
+    "file": "current.txt",
+    "tree_size": 8,
+    "witness_time": 2000,
+    "log_signature_valid": true,
+    "cosignature_valid": true
+  },
+  "not_after": {
+    "time": 1000,
+    "checkpoint": "checkpoint-5.txt",
+    "basis": "witness cosignature"
+  },
+  "not_before": {
+    "time": 400,
+    "basis": "service claim"
+  },
+  "held_at_T": true,
+  "view_consistent": true,
+  "at_or_after_T_answer": "unchanged since pinned"
+}
