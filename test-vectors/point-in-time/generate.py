@@ -15,6 +15,7 @@ The log serves every inclusion and consistency proof from its current leaves.
 import hashlib
 import json
 import os
+import shutil
 import sys
 
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
@@ -49,6 +50,11 @@ CASES = [
     ("rewritten-entry1-T400", 1, 400, True,
      "Entry 1 at T = 400 in the rewritten view. Only the size 3 checkpoint at 450 still verifies for it."),
 ]
+OMISSION_SUFFIX = "-without-checkpoint-5"
+OMISSIONS = {
+    "entry3-T1500": "Entry 3 at T = 1500 without checkpoint-5.txt. The earliest qualifying observation supplied is at 2000. Presence by 1500 is unestablished. This gives no evidence of absence.",
+    "entry3-T2500": "Entry 3 at T = 2500 without checkpoint-5.txt. The earliest qualifying observation supplied is at 2000. It still establishes presence by 2500.",
+}
 TOLERANCE = 0
 
 
@@ -106,6 +112,9 @@ def build(out):
                                    for size, _ in CHECKPOINTS},
         }
         write(os.path.join(d, "evidence.json"), dump(evidence))
+        if case_id in OMISSIONS:
+            # Copy the inputs before writing expected.json. Keep even the size 5 proofs.
+            shutil.copytree(d, d + OMISSION_SUFFIX, ignore=shutil.ignore_patterns("checkpoint-5.txt"))
 
 
 def expectations(out):
@@ -116,7 +125,9 @@ def expectations(out):
     check = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(check)
     vectors = []
-    for case_id, index, t, _, description in CASES:
+    omitted = [(cid + OMISSION_SUFFIX, index, t, rewritten, OMISSIONS[cid])
+               for cid, index, t, rewritten, _ in CASES if cid in OMISSIONS]
+    for case_id, index, t, _, description in CASES + omitted:
         d = os.path.join("v1", case_id)
         expected = {"description": description}
         expected.update(check.evaluate(os.path.join(out, d)))

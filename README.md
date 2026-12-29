@@ -56,7 +56,7 @@ python -m scitt_cose.vectors test-vectors/scitt-cose
 
 # point-in-time test vectors (v1)
 
-Five cases for the design team on point-in-time verification (#9). Each asks what can be established about one log entry at a time T from signed checkpoints, witness cosignatures and RFC 9162 inclusion and consistency proofs. The expected results record the evidence facts, the bounds with their basis, the answer under point 3 of the summary in #9, the log view under our reading of point 5, and the answer under the earlier "first checkpoint at or after T" rule.
+Seven cases for the design team on point-in-time verification (#9). Each asks what can be established about one log entry at a time T from signed checkpoints, witness cosignatures and RFC 9162 inclusion and consistency proofs. The expected results record the evidence facts, the bounds with their basis, the answer under point 3 of the summary in #9, the log view under our reading of point 5, and the answer under the earlier "first checkpoint at or after T" rule.
 
 ```
 test-vectors/point-in-time/README.md       the log, the cases and the field reference
